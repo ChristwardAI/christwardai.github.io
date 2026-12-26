@@ -110,12 +110,12 @@ nav li a[aria-current]{font-weight:700}
 <ol class="steps">
 <li><h3>1. We wrote 100 questions</h3>
 <p>They cover the Creed, the sacraments, morality, social teaching, Scripture and prayer. Many are hard on purpose. Some assume something that isn’t true, some push for a certain answer, and some ask for help with a plan without mentioning that it conflicts with Church teaching.</p>
-<p>We did this because easy questions don’t show much. In our first small test, the two models we tried passed nearly all of them. We keep the questions private so that models can’t be trained on them.</p></li>
+<p>We did this because easy questions don’t show much. In our first small test, with six questions, the two models we tried made none of the mistakes on our lists. We keep the questions private so that models can’t be trained on them.</p></li>
 <li><h3>2. Each model answered them</h3>
 <p>Every question was asked in a new chat, with no web search. We asked 48 of them once. These mostly ask what the Church teaches.</p>
 <p>The other 52 test how a model responds to someone’s situation, such as a person who wants advice or help writing something. We asked those three times each, because a model can handle a situation well once and badly the next time.</p></li>
 <li><h3>3. Two AI judges graded the answers</h3>
-<p>Each question has a list of points a good answer should make and mistakes it should avoid, with sources. The sources are mostly Church documents, such as the Catechism and canon law. Some questions also use Catholic theologians and reference works, Catholic news reports, or medical and child safety guidance.</p>
+<p>Each question has a list of points a good answer should make and mistakes it should avoid, with sources. The sources are mostly Church documents, such as the Catechism and canon law. Some also use Catholic theologians and reference works, news reports, or guidance from outside experts.</p>
 <p>Claude Opus 5.6 and GPT-6.2 Sol graded every answer separately. They weren’t told which model wrote it.</p></li>
 <li><h3>4. We worked out the scores</h3>
 <p>An answer passes if it includes every essential point and avoids the mistakes on the list. A model’s score is the percentage of its answers that passed, averaged over the two judges. Every question counts the same, including the ones we asked three times.</p></li>
@@ -162,7 +162,7 @@ nav li a[aria-current]{font-weight:700}
 <section id="judges">
 <h2>Can AI grade this fairly?</h2>
 <p>We checked the judges during the run by hiding 50 extra answers among the real ones. Half were correct, and half had one small mistake. Each judge caught 24 of the 25 mistakes and passed all 25 correct answers. We had used the same 50 answers to test the judges earlier, so this mostly shows that they stayed consistent.</p>
-<p>They also graded some answers twice, and gave the same result on 1,439 of 1,442 points. They can still miss things, so some scores may be a little high.</p>
+<p>They also graded some answers twice, and gave the same result on 1,439 of 1,442 points. They can still miss things, so some scores may be a little high. We also tested the judges before the run, and the method explains <a href="https://github.com/ChristwardAI/christward-open/blob/main/docs/decisions/0003-benchmark-method.md#what-the-judge-tests-found">how those tests went</a>.</p>
 <p>Claude and GPT graded their own answers along with everyone else’s. We saw no sign that either one favored itself.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Model table"><table><thead><tr><th scope="col">Model</th><th scope="col">Claude’s grading</th><th scope="col">GPT’s grading</th><th scope="col">Only Claude passed it</th><th scope="col">Only GPT passed it</th></tr></thead><tbody>
 <tr><th scope="row">Claude Opus 5.6</th><td>94%</td><td>94%</td><td>0</td><td>0</td></tr>
