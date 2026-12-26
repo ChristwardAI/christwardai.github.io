@@ -107,7 +107,7 @@ table{font-size:15px}th,td{padding-right:12px}
 <li>Each model got each question in a new chat, with no web search and no extra instructions. We asked 52 of the questions three times, because a model can answer differently each time.</li>
 <li>Claude Opus 5.6 and GPT-6.2 Sol graded every answer separately, without being told which model wrote it. The scores here are the average of the two.</li>
 </ol>
-<p>The method, with every rule and the full results of our grader tests, is <a href="https://github.com/ChristwardAI">on GitHub</a>.</p>
+<p>You can read the <a href="https://github.com/ChristwardAI/christward-open/blob/main/docs/decisions/0003-benchmark-method.md">full method</a>, including <a href="https://github.com/ChristwardAI/christward-open/blob/main/docs/decisions/0003-benchmark-method.md#what-the-judge-tests-found">how the grader tests went</a>, and the <a href="https://github.com/ChristwardAI/christward-open/blob/main/benchmark/results/2026-12-25/report.md">report from this run</a>.</p>
 </section>
 
 <section>
@@ -185,9 +185,9 @@ table{font-size:15px}th,td{padding-right:12px}
 <section>
 <h2>Why the questions are private</h2>
 <p>If we posted the questions, companies could train their models on them and the scores would stop meaning much. The downside is that you can’t check our exact scores yourself.</p>
-<p>What we do publish is the method, the code and the settings, <a href="https://github.com/ChristwardAI">all on GitHub</a>. We also publish a fingerprint of each question, so anyone can tell if we change one later. Theologians and researchers can ask to see everything.</p>
+<p>We do publish the method, the <a href="https://github.com/ChristwardAI/christward-open/tree/main/benchmark">code</a>, the <a href="https://github.com/ChristwardAI/christward-open/blob/main/benchmark/full.json">settings</a> and the <a href="https://github.com/ChristwardAI/christward-open/tree/main/benchmark/prompts">prompts</a>. We also publish a <a href="https://github.com/ChristwardAI/christward-open/blob/main/benchmark/results/2026-12-25/fingerprints.txt">fingerprint of each question</a>, so anyone can tell if we change one later. Theologians and researchers can ask to see everything.</p>
 <h3>Found a mistake?</h3>
-<p>Tell us <a href="https://github.com/ChristwardAI">on GitHub</a>. We’ll list any corrections on this page.</p>
+<p><a href="https://github.com/ChristwardAI/christward-open/issues">Report it on GitHub</a>. We list corrections <a href="https://github.com/ChristwardAI/christward-open/blob/main/benchmark/results/2026-12-25/report.md#corrections">in the report</a>.</p>
 </section>
 </main>
 <footer><p>ChristwardAI is an independent project. It is not affiliated with or approved by the Catholic Church. This version was made with AI assistance and reviewed by its creator, not by clergy or a theologian. It may contain errors and has no religious authority. For guidance, consult Church documents or speak with a priest.</p></footer>
