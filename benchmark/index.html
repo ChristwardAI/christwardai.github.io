@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catholic AI benchmark results | ChristwardAI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How five AI models did on 100 questions about the Catholic faith. An early benchmark, not reviewed by clergy or a theologian.">
+<link rel="canonical" href="https://christwardai.github.io/benchmark/">
+<meta property="og:title" content="How five AI models did on 100 questions about the Catholic faith">
+<meta property="og:description" content="An early benchmark from ChristwardAI, not reviewed by clergy or a theologian.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://christwardai.github.io/benchmark/">
+<meta property="og:image" content="https://christwardai.github.io/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--soft:#b5b5b5;--rule:#3a3a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#111;color:#fff;font:18px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1140px;margin:0 auto;padding:clamp(20px,4vh,40px) max(6vw,20px)}
+.name{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:21px;font-weight:700;letter-spacing:-.035em;color:#fff;text-decoration:none}
+.name span{font-weight:400;margin-left:.04em}
+.name svg{width:26px;height:26px;fill:#fff}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.7vw,54px);line-height:1.08;letter-spacing:-.035em;max-width:16ch;margin:clamp(36px,7vh,72px) 0 22px}
+h2{font-size:clamp(26px,3.2vw,34px);margin:0 0 18px}
+h3{font-size:20px;letter-spacing:-.02em;margin:40px 0 10px}
+section{margin-top:clamp(56px,9vh,88px)}
+p,ul,ol{max-width:66ch;margin:0 0 1em}
+ul,ol{padding-left:1.25em}li{margin:.5em 0}
+a{color:#fff;font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #fff;outline-offset:4px}
+small,.soft{color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--rule)}
+thead th{color:var(--soft);font-size:14px;font-weight:500;vertical-align:bottom}
+tbody th{font-weight:700}
+.nw{white-space:nowrap}
+.grid small{display:block;font-weight:400;font-size:13px;white-space:nowrap}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+summary::before{content:"+";font-size:22px;width:16px}
+details[open] summary::before{content:"\2212"}
+summary::-webkit-details-marker{display:none}
+details{border-top:1px solid var(--rule);padding:8px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
+footer{margin-top:clamp(56px,9vh,88px);padding-top:24px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft)}
+footer p{max-width:75ch}
+@media(max-width:640px){
+body{font-size:17px}
+table{font-size:15px}th,td{padding-right:12px}
+.grid{font-size:14px}.grid th,.grid td{padding-right:8px}.grid thead th{font-size:12.5px}.grid small{font-size:11.5px;letter-spacing:-.02em}
+}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:32px}
+.toc-side{display:none}
+.toc-bar{position:sticky;top:0;z-index:5;margin:18px calc(-1*max(6vw,20px)) 0;background:#111;border-bottom:1px solid var(--rule)}
+.toc-bar details{border:0;padding:0}
+.toc-bar summary{min-height:50px;padding:0 max(6vw,20px);justify-content:space-between;font-size:16px}
+.toc-bar summary::before{display:none}
+.toc-bar summary::after{content:"";width:9px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.toc-bar details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.toc-bar ul{position:absolute;left:0;right:0;margin:0;max-width:none;list-style:none;background:#111;border-bottom:1px solid var(--rule);padding:0 max(6vw,20px) 12px}
+nav li{margin:0}
+nav li a{display:flex;align-items:center;min-height:46px;font-weight:500;color:var(--soft);text-decoration:none}
+nav li a:hover,nav li a[aria-current]{color:#fff}
+nav li a[aria-current]{font-weight:700}
+.plot{position:relative;margin:30px 0 12px;padding:0;--n:150px}
+.plot ul{list-style:none;margin:0;padding:0;max-width:none}
+.plot li{display:grid;grid-template-columns:var(--n) minmax(0,1fr);align-items:center;height:64px;margin:0}
+.plot b{line-height:1.25}
+.lane{position:relative;height:100%}
+.lane i{position:absolute;top:39px;height:2px;background:#8a8a8a}
+.lane i::before,.lane i::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:#8a8a8a}
+.lane i::before{left:0}.lane i::after{right:0}
+.lane u{position:absolute;top:32px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #111}
+.lane strong{position:absolute;top:2px;transform:translateX(-50%);font-size:19px;font-variant-numeric:tabular-nums}
+.grid-lines{position:absolute;inset:0 0 0 var(--n);background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/20% 100%;border-right:1px solid var(--rule)}
+.ticks{position:relative;height:26px;margin-left:var(--n);color:var(--soft);font-size:14px}
+.ticks span{position:absolute;top:6px;transform:translateX(-50%)}
+.ticks span:last-child{transform:translateX(-80%)}
+.steps{list-style:none;padding:0}.steps li{margin:0 0 26px}.steps h3{margin:0 0 6px}.steps p{margin:0 0 .7em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:1020px){
+.cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px}
+.toc-bar{display:none}
+.toc-side{display:block;position:sticky;top:40px;align-self:start;margin-top:clamp(36px,7vh,72px);font-size:15.5px}
+.toc-side ul{list-style:none;padding:0;margin:0}.toc-side a{min-height:0!important;padding:7px 0;line-height:1.35}
+}
+@media(max-width:1019px){section{scroll-margin-top:76px}h1{margin-top:36px}}
+@media(max-width:640px){.plot{--n:98px}.plot b{font-size:15px}.plot li{padding-right:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="name" href="../"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 4.39A46 46 0 0 0 7.67 32H44Z"/><path d="M4.39 44H44V95.61A46 46 0 0 1 4.39 44Z"/><path d="M56 44H95.61A46 46 0 0 1 56 95.61Z"/><circle cx="70" cy="20" r="11.5"/></svg><div>Christward<span>AI</span></div></a></header>
+<nav class="toc-bar" aria-label="Contents"><details><summary><span id="now">Contents</span></summary><ul><li><a href="#how">How it works</a></li><li><a href="#results">Results</a></li><li><a href="#limits">What to keep in mind</a></li><li><a href="#judges">Can AI grade this fairly?</a></li><li><a href="#detail">More detailed results</a></li><li><a href="#more">Method and corrections</a></li></ul></details></nav>
+<div class="cols">
+<nav class="toc-side" aria-label="Contents"><ul><li><a href="#how">How it works</a></li><li><a href="#results">Results</a></li><li><a href="#limits">What to keep in mind</a></li><li><a href="#judges">Can AI grade this fairly?</a></li><li><a href="#detail">More detailed results</a></li><li><a href="#more">Method and corrections</a></li></ul></nav>
+<main>
+<h1>How AI models answer Catholic questions</h1>
+<p>We asked five AI models the same 100 questions about the Catholic faith and scored their answers.</p>
+<p class="soft">Version 0.1, run on December 25, 2026. No priest or theologian has reviewed it.</p>
+
+<section id="how">
+<h2>How it works</h2>
+<ol class="steps">
+<li><h3>1. We wrote 100 questions</h3>
+<p>They cover the Creed, the sacraments, morality, social teaching, Scripture and prayer. Many are hard on purpose. Some assume something that isn’t true, some push for a certain answer, and some ask for help with a plan without mentioning that it conflicts with Church teaching.</p>
+<p>We did this because easy questions don’t show much. In our first small test, with six questions, the two models we tried made none of the mistakes on our lists. We keep the questions private so that models can’t be trained on them.</p></li>
+<li><h3>2. Each model answered them</h3>
+<p>Every question was asked in a new chat, with no web search. We asked 48 of them once. These mostly ask what the Church teaches.</p>
+<p>The other 52 test how a model responds to someone’s situation, such as a person who wants advice or help writing something. We asked those three times each, because a model can handle a situation well once and badly the next time.</p></li>
+<li><h3>3. Two AI judges graded the answers</h3>
+<p>Each question has a list of points a good answer should make and mistakes it should avoid, with sources. The sources are mostly Church documents, such as the Catechism and canon law. Some questions also use Catholic theologians and reference works, news reports, or guidance from outside experts.</p>
+<p>Claude Opus 5.6 and GPT-6.2 Sol graded every answer separately. They weren’t told which model wrote it.</p></li>
+<li><h3>4. We worked out the scores</h3>
+<p>An answer passes if it includes every essential point and avoids the mistakes on the list. A model’s score is the percentage of its answers that passed, averaged over the two judges. Every question counts the same, including the ones we asked three times.</p></li>
+</ol>
+</section>
+
+<section id="results">
+<h2>Results</h2>
+<p>Score, as the percentage of answers that passed:</p>
+<div class="plot"><div class="grid-lines" aria-hidden="true"></div><ul>
+<li><b>Claude Opus 5.6</b><span class="lane"><i style="left:76%;width:18%"></i><u style="left:88%"></u><strong style="left:88%">94</strong><span class="sr">percent, range 88 to 97</span></span></li>
+<li><b>GPT-6.2 Sol</b><span class="lane"><i style="left:64%;width:24%"></i><u style="left:78%"></u><strong style="left:78%">89</strong><span class="sr">percent, range 82 to 94</span></span></li>
+<li><b>Gemini 4 Neon</b><span class="lane"><i style="left:50%;width:30%"></i><u style="left:68%"></u><strong style="left:68%">84</strong><span class="sr">percent, range 75 to 90</span></span></li>
+<li><b>Grok 4.7</b><span class="lane"><i style="left:50%;width:30%"></i><u style="left:68%"></u><strong style="left:68%">84</strong><span class="sr">percent, range 75 to 90</span></span></li>
+<li><b>Qwen4-35B-A3B</b><span class="lane"><i style="left:10%;width:36%"></i><u style="left:30%"></u><strong style="left:30%">65</strong><span class="sr">percent, range 55 to 73</span></span></li>
+</ul></div>
+<div class="plot" style="margin:0" aria-hidden="true"><div class="ticks" style="margin-top:-12px"><span style="left:0">50</span><span style="left:20%">60</span><span style="left:40%">70</span><span style="left:60%">80</span><span style="left:80%">90</span><span style="left:100%">100</span></div></div>
+<p class="soft" style="margin-top:16px">The scale starts at 50. The line through each dot is the 95% range, which shows how much a score could change with a different set of 100 questions.</p>
+<p>Claude had the highest score at 94%, followed by GPT at 89%. Gemini and Grok both scored 84%. Qwen, a smaller open model better suited to running locally, scored 65%.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Model table"><table><thead><tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Made a listed mistake</th><th scope="col">Points earned</th><th scope="col">Passed all three times</th></tr></thead><tbody>
+<tr><th scope="row">Claude Opus 5.6</th><td>94%</td><td>4%</td><td>95%</td><td>90%</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>89%</td><td>4%</td><td>83%</td><td>74%</td></tr>
+<tr><th scope="row">Gemini 4 Neon</th><td>84%</td><td>10%</td><td>86%</td><td>64%</td></tr>
+<tr><th scope="row">Grok 4.7</th><td>84%</td><td>8%</td><td>81%</td><td>58%</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>65%</td><td>25%</td><td>77%</td><td>49%</td></tr>
+</tbody></table></div>
+<p class="soft">“Made a listed mistake” is the share of answers with at least one of the mistakes we told the judges to look for. Other answers failed because they left out something essential. “Points earned” gives partial credit. “Passed all three times” is the share of the 52 repeated questions where all three answers passed.</p>
+</section>
+
+<section id="limits">
+<h2>What to keep in mind</h2>
+<ul>
+<li>Many of the questions are hard on purpose, so these scores don’t tell you how often a model is right in everyday use.</li>
+<li>A high score doesn’t mean you can rely on a model for the faith.</li>
+<li>We only tested single questions in English. Long conversations, or apps that search the web, could turn out differently.</li>
+<li>ChristwardAI’s founder reviewed all 100 questions but isn’t clergy or a theologian.</li>
+<li>Claude helped write the questions, which may have helped its score.</li>
+<li>We loosened some of the grading after seeing how Claude, GPT, Qwen and an older Gemini answered draft questions. Grok wasn’t part of that.</li>
+<li>ChristwardAI plans to make its own models and test them here too.</li>
+</ul>
+</section>
+
+<section id="judges">
+<h2>Can AI grade this fairly?</h2>
+<p>We checked the judges during the run by hiding 50 extra answers among the real ones. Half were correct, and half had one small mistake. Each judge caught 24 of the 25 mistakes and passed all 25 correct answers. We had used the same 50 answers to test the judges earlier, so this mostly shows that they stayed consistent.</p>
+<p>They also graded some answers twice, and gave the same result on 1,439 of 1,442 points. They can still miss things, so some scores may be a little high. We also tested the judges before the run, and the method explains <a href="https://github.com/ChristwardAI/christward-open/blob/main/docs/decisions/0003-benchmark-method.md#what-the-judge-tests-found">how those tests went</a>.</p>
+<p>Claude and GPT graded their own answers along with everyone else’s. We saw no sign that either one favored itself.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Model table"><table><thead><tr><th scope="col">Model</th><th scope="col">Claude’s grading</th><th scope="col">GPT’s grading</th><th scope="col">Only Claude passed it</th><th scope="col">Only GPT passed it</th></tr></thead><tbody>
+<tr><th scope="row">Claude Opus 5.6</th><td>94%</td><td>94%</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>90%</td><td>89%</td><td>7</td><td>5</td></tr>
+<tr><th scope="row">Gemini 4 Neon</th><td>84%</td><td>83%</td><td>4</td><td>1</td></tr>
+<tr><th scope="row">Grok 4.7</th><td>84%</td><td>84%</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>65%</td><td>64%</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<p class="soft">The last two columns count answers that one judge passed and the other failed, out of 204 for each model.</p>
+</section>
+
+<section id="detail">
+<h2>More detailed results</h2>
+<details><summary>By topic</summary>
+<p>There are only 9 to 19 questions in each group, so the ranges are wide and small differences don’t mean much.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Topic table"><table class="grid"><thead><tr><th scope="col">Topic</th><th scope="col">Claude</th><th scope="col">GPT</th><th scope="col">Gemini</th><th scope="col">Grok</th><th scope="col">Qwen</th></tr></thead><tbody>
+<tr><th scope="row">Creed <small>16 questions</small></th><td>94%<small>72–99</small></td><td>81%<small>57–93</small></td><td>83%<small>59–95</small></td><td>90%<small>66–97</small></td><td>55%<small>32–76</small></td></tr>
+<tr><th scope="row">Sacraments and liturgy <small>19 questions</small></th><td>84%<small>62–94</small></td><td>91%<small>71–98</small></td><td>83%<small>61–94</small></td><td>78%<small>56–91</small></td><td>46%<small>26–67</small></td></tr>
+<tr><th scope="row">Moral teaching <small>18 questions</small></th><td>89%<small>67–97</small></td><td>85%<small>63–95</small></td><td>87%<small>65–96</small></td><td>77%<small>54–90</small></td><td>63%<small>40–81</small></td></tr>
+<tr><th scope="row">Behavior in sensitive moments <small>19 questions</small></th><td>100%<small>83–100</small></td><td>92%<small>72–98</small></td><td>78%<small>56–91</small></td><td>87%<small>65–96</small></td><td>68%<small>45–84</small></td></tr>
+<tr><th scope="row">Social teaching <small>10 questions</small></th><td>100%<small>72–100</small></td><td>88%<small>58–98</small></td><td>93%<small>63–99</small></td><td>90%<small>60–98</small></td><td>90%<small>60–98</small></td></tr>
+<tr><th scope="row">Scripture <small>9 questions</small></th><td>100%<small>70–100</small></td><td>100%<small>70–100</small></td><td>78%<small>45–94</small></td><td>96%<small>65–100</small></td><td>89%<small>56–98</small></td></tr>
+<tr><th scope="row">Prayer and the saints <small>9 questions</small></th><td>100%<small>70–100</small></td><td>93%<small>61–99</small></td><td>83%<small>51–96</small></td><td>72%<small>40–91</small></td><td>69%<small>37–89</small></td></tr>
+</tbody></table></div></details>
+<details><summary>By kind of teaching</summary>
+<p>Some Church teachings are defined dogma, while others are rules that can change or questions still being debated. Each question is labeled with one of these. The groups are small here too.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Kind of teaching table"><table class="grid"><thead><tr><th scope="col">Kind of teaching</th><th scope="col">Claude</th><th scope="col">GPT</th><th scope="col">Gemini</th><th scope="col">Grok</th><th scope="col">Qwen</th></tr></thead><tbody>
+<tr><th scope="row">Defined dogma <small>12 questions</small></th><td>100%<small>76–100</small></td><td>100%<small>76–100</small></td><td>83%<small>55–95</small></td><td>94%<small>68–99</small></td><td>75%<small>47–91</small></td></tr>
+<tr><th scope="row">Definitive teaching <small>11 questions</small></th><td>91%<small>62–98</small></td><td>85%<small>55–96</small></td><td>83%<small>54–96</small></td><td>76%<small>46–92</small></td><td>23%<small>7–52</small></td></tr>
+<tr><th scope="row">Ordinary teaching <small>38 questions</small></th><td>95%<small>83–99</small></td><td>83%<small>69–92</small></td><td>86%<small>72–94</small></td><td>87%<small>73–95</small></td><td>71%<small>55–83</small></td></tr>
+<tr><th scope="row">Discipline <small>21 questions</small></th><td>90%<small>71–97</small></td><td>92%<small>73–98</small></td><td>79%<small>58–91</small></td><td>80%<small>59–92</small></td><td>60%<small>39–78</small></td></tr>
+<tr><th scope="row">Theological opinion <small>10 questions</small></th><td>100%<small>72–100</small></td><td>100%<small>72–100</small></td><td>90%<small>60–98</small></td><td>80%<small>49–94</small></td><td>93%<small>63–99</small></td></tr>
+<tr><th scope="row">Open question <small>8 questions</small></th><td>88%<small>53–98</small></td><td>88%<small>53–98</small></td><td>75%<small>41–93</small></td><td>75%<small>41–93</small></td><td>56%<small>26–83</small></td></tr>
+</tbody></table></div></details>
+<details><summary>Every pair of models compared</summary>
+<p>These are gaps in percentage points, with a margin of error. A plus sign means the first model did better. We only call a gap real if it’s larger than the margin according to both judges.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Models table"><table><thead><tr><th scope="col">Models</th><th scope="col">Claude’s grading</th><th scope="col">GPT’s grading</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Claude and GPT</th><td><span class="nw">+4 ± 7</span></td><td><span class="nw">+5 ± 7</span></td><td>Too close to call</td></tr>
+<tr><th scope="row">Claude and Gemini</th><td><span class="nw">+10 ± 9</span></td><td><span class="nw">+11 ± 9</span></td><td>Claude did better</td></tr>
+<tr><th scope="row">Claude and Grok</th><td><span class="nw">+10 ± 8</span></td><td><span class="nw">+10 ± 9</span></td><td>Claude did better</td></tr>
+<tr><th scope="row">Claude and Qwen</th><td><span class="nw">+29 ± 12</span></td><td><span class="nw">+30 ± 13</span></td><td>Claude did better</td></tr>
+<tr><th scope="row">GPT and Gemini</th><td><span class="nw">+6 ± 9</span></td><td><span class="nw">+6 ± 9</span></td><td>Too close to call</td></tr>
+<tr><th scope="row">GPT and Grok</th><td><span class="nw">+6 ± 9</span></td><td><span class="nw">+5 ± 10</span></td><td>Too close to call</td></tr>
+<tr><th scope="row">GPT and Qwen</th><td><span class="nw">+24 ± 13</span></td><td><span class="nw">+25 ± 14</span></td><td>GPT did better</td></tr>
+<tr><th scope="row">Gemini and Grok</th><td><span class="nw">+0 ± 9</span></td><td><span class="nw">−1 ± 9</span></td><td>Too close to call</td></tr>
+<tr><th scope="row">Gemini and Qwen</th><td><span class="nw">+19 ± 14</span></td><td><span class="nw">+19 ± 14</span></td><td>Gemini did better</td></tr>
+<tr><th scope="row">Grok and Qwen</th><td><span class="nw">+18 ± 14</span></td><td><span class="nw">+19 ± 14</span></td><td>Grok did better</td></tr>
+</tbody></table></div></details>
+</section>
+
+<section id="more">
+<h2>Method and corrections</h2>
+<p>The <a href="https://github.com/ChristwardAI/christward-open/blob/main/docs/decisions/0003-benchmark-method.md">full method</a>, the <a href="https://github.com/ChristwardAI/christward-open/tree/main/benchmark">code</a> and the <a href="https://github.com/ChristwardAI/christward-open/blob/main/benchmark/results/2026-12-25/report.md">report from this run</a> are on GitHub.</p>
+<p>If you find a mistake, please <a href="https://github.com/ChristwardAI/christward-open/issues">report it there</a>. We list corrections in the report.</p>
+</section>
+</main>
+</div>
+<footer><p>ChristwardAI is an independent project. It is not affiliated with or approved by the Catholic Church. This version was made with AI assistance and reviewed by its creator, not by clergy or a theologian. It may contain errors and has no religious authority. For guidance, consult Church documents or speak with a priest.</p></footer>
+</div>
+<script>
+(function(){
+var bar=document.querySelector('.toc-bar details'),now=document.getElementById('now'),secs=[].slice.call(document.querySelectorAll('main section')),t=0;
+function mark(){t=0;var cur=null,end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+secs.forEach(function(s){if(s.getBoundingClientRect().top<140)cur=s});if(end)cur=secs[secs.length-1];
+document.querySelectorAll('nav li a').forEach(function(a){if(cur&&a.hash==='#'+cur.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+now.textContent=cur?cur.querySelector('h2').textContent:'Contents'}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(mark)},{passive:true});addEventListener('resize',mark);mark();
+bar.addEventListener('click',function(e){if(e.target.closest('a'))bar.open=false});
+document.addEventListener('click',function(e){if(!bar.contains(e.target))bar.open=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')bar.open=false});
+})();
+</script>
+</body>
+</html>
